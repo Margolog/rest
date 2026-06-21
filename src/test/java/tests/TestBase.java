@@ -11,3 +11,4 @@ public class TestBase {
         RestAssured.baseURI = "https://selenoid.autotests.cloud";
     }
 }
+
