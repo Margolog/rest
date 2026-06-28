@@ -8,7 +8,7 @@ public class TestBase {
 
     @BeforeAll
     public static void setUp() {
-        RestAssured.baseURI = "https://selenoid.autotests.cloud";
+        RestAssured.baseURI = "https://selenoid.autotests.cloud/wd/hub";
     }
 }
 

@@ -17,7 +17,7 @@ public class StatusTests extends TestBase {
                 .log().all()
                 .auth().basic("user1", "1234")
                 .when()
-                .get("/wd/hub/status")
+                .get("/status")
                 .then()
                 .log().all()
                 .statusCode(200);
@@ -29,7 +29,7 @@ public class StatusTests extends TestBase {
         given()
                 .log().all()
                 .when()
-                .get("/wd/hub/status")
+                .get("/status")
                 .then()
                 .log().all()
                 .statusCode(401);
@@ -42,7 +42,7 @@ public class StatusTests extends TestBase {
                 .log().all()
                 .auth().basic("user1", "1234")
                 .when()
-                .get("/wd/hub/status")
+                .get("/status")
                 .then()
                 .log().all()
                 .statusCode(200)
@@ -57,7 +57,7 @@ public class StatusTests extends TestBase {
                 .auth().basic("user1", "1234")
                 .log().headers()
                 .when()
-                .get("/wd/hub/status")
+                .get("/status")
                 .then()
                 .log().all()
                 .statusCode(200)
@@ -71,7 +71,7 @@ public class StatusTests extends TestBase {
                 .log().all()
                 .auth().basic("user1", "1234")
                 .when()
-                .get("/wd/hub/status")
+                .get("/status")
                 .then()
                 .log().all()
                 .statusCode(200)
@@ -85,10 +85,11 @@ public class StatusTests extends TestBase {
                 .log().all()
                 .auth().basic("", "1234")
                 .when()
-                .get("/wd/hub/status")
+                .get("/status")
                 .then()
                 .log().all()
-                .statusCode(401);
+                .statusCode(401)
+                .body(containsString("Authorization Required"));
     }
 
     @Test
@@ -98,10 +99,11 @@ public class StatusTests extends TestBase {
                 .log().all()
                 .auth().basic("user1", "")
                 .when()
-                .get("/wd/hub/status")
+                .get("/status")
                 .then()
                 .log().all()
-                .statusCode(401);
+                .statusCode(401)
+                .body(containsString("Authorization Required"));
     }
 
     @Test
@@ -111,10 +113,11 @@ public class StatusTests extends TestBase {
                 .log().all()
                 .auth().basic("user1", "12345")
                 .when()
-                .get("/wd/hub/status")
+                .get("/status")
                 .then()
                 .log().all()
-                .statusCode(401);
+                .statusCode(401).
+                body(containsString("Authorization Required"));
     }
 
     @Test
@@ -124,9 +127,10 @@ public class StatusTests extends TestBase {
                 .log().all()
                 .auth().basic("papappa", "1234")
                 .when()
-                .get("/wd/hub/status")
+                .get("/status")
                 .then()
                 .log().all()
-                .statusCode(401);
+                .statusCode(401)
+                .body(containsString("Authorization Required"));
     }
 }
